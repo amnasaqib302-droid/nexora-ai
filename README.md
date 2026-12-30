@@ -19,6 +19,7 @@ NEXORA AI is an AI-assisted project intake and management platform. It guides cl
 backend/
   app/
     main.py
+    ai_prompts.py
     services.py
   requirements.txt
   .env.example
@@ -35,14 +36,22 @@ docs/
 
 ## Run locally
 
-### 1. Start the API
+### 1. Configure the AI provider
+1. Copy `backend/.env.example` to `backend/.env`.
+2. Add your own OpenAI API key to `OPENAI_API_KEY` in that local file.
+3. Keep `backend/.env` private. It is ignored by Git; never paste API keys into chat, source files, screenshots, or commits.
+4. The API uses `OPENAI_MODEL` from the environment, defaulting to `gpt-4o-mini`.
+
+An API key and API usage billing may be required by the provider. The key is not included in this repository.
+
+### 2. Start the API
 1. Install Python 3.11 or newer.
 2. Create and activate a virtual environment.
 3. Install dependencies: `pip install -r backend/requirements.txt`.
 4. From the repository root run: `uvicorn backend.app.main:app --reload`.
 5. API docs: `http://127.0.0.1:8000/docs`.
 
-### 2. Start the web interface
+### 3. Start the web interface
 1. Install Node.js 20 or newer.
 2. Open a second terminal and enter `frontend`.
 3. Run `npm install`.
@@ -52,9 +61,9 @@ docs/
 The Vite development server proxies `/api` requests to the FastAPI server at `http://127.0.0.1:8000`.
 
 ## Current implementation status
-The Phase 2 web workspace is an interface foundation. It includes a responsive dashboard, assistant chat preview, service selector for all eight categories, and connection to the existing service catalogue/intake-start API. The chat currently shows a clear preview notice; live multilingual AI responses are not connected yet.
+Phase 3 adds a live AI discovery endpoint and connects the chat interface to it. The assistant is instructed to detect the client's language, switch languages naturally, identify the relevant service, and gather requirements one question at a time. Conversation context is sent from the browser with each request and currently lasts only in the open browser session; it is not yet saved to a database.
 
-Authentication, database persistence, live AI conversation, admin dashboard, configured pricing/rate cards, proposal approval, and deployment are not yet implemented. Do not treat the current scaffold as production-ready.
+Authentication, durable conversation persistence, admin dashboard, approved rate cards, deterministic estimates, proposal approval, and deployment are not yet implemented. Do not treat the scaffold as production-ready.
 
 ## Safety and pricing
 NEXORA AI must never invent prices or delivery dates. Estimates require confirmed requirements and administrator-approved pricing configuration. All commercial proposals require authorized human review. Do not commit secrets or client data.
