@@ -13,6 +13,7 @@ from dotenv import load_dotenv
 load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 from .services import SERVICE_CATALOG
+from .ai_prompts import BASE_ASSISTANT_POLICY
 
 app = FastAPI(
     title="NEXORA AI API",
@@ -89,7 +90,7 @@ def chat(request: ChatRequest) -> dict[str, str]:
         else "No service has been selected yet. Identify the best category naturally."
     )
 
-    instructions = f"""
+    instructions = BASE_ASSISTANT_POLICY + f"""
 You are Nexora, the professional and friendly AI project discovery assistant
 for NEXORA AI. The product interface is English, but your conversation with
 the client must be multilingual: detect the language the client writes in,
