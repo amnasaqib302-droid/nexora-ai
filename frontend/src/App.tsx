@@ -1,0 +1,211 @@
+import { useEffect, useMemo, useState } from "react";
+import {
+  ArrowUpRight, AudioLines, Bot, Check, ChevronDown, CircleHelp,
+  Code2, FileText, Folders, Globe2, LayoutDashboard, Menu, MessageSquare,
+  Palette, Paperclip, Plus, Send, Settings2, ShieldCheck, Sparkles,
+  Video, WandSparkles, X, Zap,
+} from "lucide-react";
+
+type Service = {
+  id: string;
+  name: string;
+  description: string;
+  intake_fields: string[];
+};
+
+type ChatMessage = {
+  id: number;
+  role: "assistant" | "user";
+  text: string;
+};
+
+const fallbackServices: Service[] = [
+  { id: "website-development", name: "Website Development", description: "Websites, stores and web applications.", intake_fields: [] },
+  { id: "mobile-app-development", name: "Mobile App Development", description: "iOS, Android and cross-platform apps.", intake_fields: [] },
+  { id: "ai-development-automation", name: "AI Development & Automation", description: "AI assistants and smart workflows.", intake_fields: [] },
+  { id: "software-development", name: "Software Development", description: "Custom software and business tools.", intake_fields: [] },
+  { id: "graphic-design-branding", name: "Graphic Design & Branding", description: "Visual identity and design systems.", intake_fields: [] },
+  { id: "video-editing-animation", name: "Video Editing & Animation", description: "Video, motion graphics and animation.", intake_fields: [] },
+  { id: "digital-marketing", name: "Digital Marketing", description: "Campaigns, content and growth strategy.", intake_fields: [] },
+  { id: "custom-project", name: "Custom Projects", description: "Have an idea that doesn't fit a category?", intake_fields: [] },
+];
+
+const serviceIcons = [Globe2, Code2, WandSparkles, Folders, Palette, Video, Zap, CircleHelp];
+
+export default function App() {
+  const [services, setServices] = useState<Service[]>(fallbackServices);
+  const [selected, setSelected] = useState<Service | null>(null);
+  const [messages, setMessages] = useState<ChatMessage[]>([
+    { id: 1, role: "assistant", text: "Hi there! I'm Nexora, your AI project assistant. What are you looking to create today?" },
+  ]);
+  const [draft, setDraft] = useState("");
+  const [apiStatus, setApiStatus] = useState<"checking" | "online" | "offline">("checking");
+  const [mobileMenu, setMobileMenu] = useState(false);
+  const [notice, setNotice] = useState("Choose a service to begin shaping your project brief.");
+
+  useEffect(() => {
+    fetch("/api/services")
+      .then((response) => {
+        if (!response.ok) throw new Error("API unavailable");
+        return response.json();
+      })
+      .then((data: { services: Service[] }) => {
+        if (Array.isArray(data.services) && data.services.length) setServices(data.services);
+        setApiStatus("online");
+      })
+      .catch(() => setApiStatus("offline"));
+  }, []);
+
+  const selectedLabel = useMemo(() => selected?.name ?? "Choose a service", [selected]);
+
+  async function chooseService(service: Service) {
+    setSelected(service);
+    setNotice("Connecting your selection to the project intake service…");
+    try {
+      const response = await fetch("/api/intake/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ service_id: service.id }),
+      });
+      if (!response.ok) throw new Error("Unable to start intake");
+      const data = await response.json();
+      setNotice(data.message ?? "Service selected.");
+      setMessages((current) => [
+        ...current,
+        { id: Date.now(), role: "assistant", text: `Great — let's explore your ${service.name.toLowerCase()} project. The service intake is selected. Live AI discovery questions are coming in the next development phase.` },
+      ]);
+    } catch {
+      setNotice("The API is offline. Start the backend to connect service selection.");
+    }
+  }
+
+  function sendMessage() {
+    const value = draft.trim();
+    if (!value) return;
+    setMessages((current) => [
+      ...current,
+      { id: Date.now(), role: "user", text: value },
+      { id: Date.now() + 1, role: "assistant", text: "Your message is visible in this interface preview. The live multilingual AI conversation will be connected in Phase 3." },
+    ]);
+    setDraft("");
+  }
+
+  return (
+    <div className="app-shell">
+      <aside className={`sidebar ${mobileMenu ? "sidebar-open" : ""}`}>
+        <div className="brand">
+          <div className="brand-mark"><Sparkles size={19} /></div>
+          <div><strong>NEXORA<span> AI</span></strong><small>PROJECT WORKSPACE</small></div>
+          <button className="icon-button mobile-close" onClick={() => setMobileMenu(false)} aria-label="Close menu"><X size={18} /></button>
+        </div>
+        <button className="new-project"><Plus size={17} /> New project <span>⌘ K</span></button>
+        <div className="nav-label">WORKSPACE</div>
+        <nav className="side-nav">
+          <a className="nav-item active" href="#overview"><LayoutDashboard size={17} /> Overview</a>
+          <a className="nav-item" href="#assistant"><MessageSquare size={17} /> AI Assistant <span className="nav-dot" /></a>
+          <a className="nav-item" href="#projects"><Folders size={17} /> My projects</a>
+          <a className="nav-item" href="#proposals"><FileText size={17} /> Proposals</a>
+        </nav>
+        <div className="nav-label service-label">YOUR SERVICES</div>
+        <nav className="side-nav service-nav">
+          {services.slice(0, 5).map((service, index) => {
+            const Icon = serviceIcons[index];
+            return <button className={`nav-item ${selected?.id === service.id ? "selected" : ""}`} key={service.id} onClick={() => chooseService(service)}><Icon size={16} /> {service.name}</button>;
+          })}
+        </nav>
+        <div className="sidebar-bottom">
+          <div className="help-card"><div className="help-icon"><ShieldCheck size={17} /></div><strong>Your work, protected</strong><p>Project details stay private to your workspace.</p><a href="#security">Learn about security <ArrowUpRight size={13} /></a></div>
+          <button className="profile-row"><div className="avatar">A</div><div className="profile-copy"><strong>Workspace owner</strong><small>Personal workspace</small></div><Settings2 size={17} /></button>
+        </div>
+      </aside>
+
+      {mobileMenu && <button className="mobile-scrim" onClick={() => setMobileMenu(false)} aria-label="Close navigation" />}
+
+      <main className="main-area" id="overview">
+        <header className="topbar">
+          <div className="topbar-left">
+            <button className="icon-button mobile-menu-button" onClick={() => setMobileMenu(true)} aria-label="Open menu"><Menu size={19} /></button>
+            <div className="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+          </div>
+          <div className="topbar-right">
+            <div className={`connection ${apiStatus}`}><span /> {apiStatus === "online" ? "API connected" : apiStatus === "offline" ? "Preview mode" : "Connecting…"}</div>
+            <button className="icon-button" aria-label="Help"><CircleHelp size={18} /></button>
+            <div className="top-avatar">A</div>
+          </div>
+        </header>
+
+        <div className="page-content">
+          <section className="welcome-row">
+            <div>
+              <div className="eyebrow"><span className="eyebrow-line" /> YOUR IDEAS, IN MOTION</div>
+              <h1>Let's build something<br /><span>remarkable.</span></h1>
+              <p className="welcome-copy">From first thought to finished project, your work starts here.</p>
+            </div>
+            <div className="welcome-art" aria-hidden="true">
+              <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
+              <div className="art-core"><Sparkles size={30} /></div>
+              <div className="art-chip chip-one"><Zap size={14} /> Smart planning</div>
+              <div className="art-chip chip-two"><Check size={14} /> Clear next steps</div>
+            </div>
+          </section>
+
+          <section className="assistant-panel" id="assistant">
+            <div className="assistant-main">
+              <div className="panel-heading">
+                <div className="assistant-badge"><Bot size={19} /></div>
+                <div><h2>Meet your AI project assistant</h2><p>Tell us what you have in mind. We'll help organize the details.</p></div>
+                <span className="beta-pill">AI WORKSPACE</span>
+              </div>
+              <div className="chat-window">
+                <div className="chat-day">TODAY</div>
+                {messages.map((message) => (
+                  <div className={`message-row ${message.role}`} key={message.id}>
+                    {message.role === "assistant" && <div className="message-avatar"><Sparkles size={14} /></div>}
+                    <div className="message-bubble">{message.text}</div>
+                    {message.role === "user" && <div className="user-message-avatar">A</div>}
+                  </div>
+                ))}
+                <div className="suggestion-row">
+                  <span>Try asking</span>
+                  {["I need a business website", "Help automate my workflow"].map((item) => <button key={item} onClick={() => setDraft(item)}>{item} <ArrowUpRight size={12} /></button>)}
+                </div>
+              </div>
+              <div className="composer">
+                <textarea value={draft} onChange={(event) => setDraft(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); sendMessage(); } }} placeholder="Describe your project or ask a question…" rows={1} aria-label="Message your project assistant" />
+                <div className="composer-actions"><button className="attach-button" aria-label="Attach file" title="File uploads will be added in a future phase"><Paperclip size={17} /></button><span className="composer-hint">Shift + Enter for a new line</span><button className="send-button" onClick={sendMessage} disabled={!draft.trim()} aria-label="Send message"><Send size={16} /></button></div>
+              </div>
+              <div className="privacy-note"><ShieldCheck size={13} /> Your project details are handled with care. <span>Preview UI — AI replies are not connected yet.</span></div>
+            </div>
+            <aside className="assistant-aside">
+              <div className="aside-label">PROJECT STARTER</div>
+              <h3>What are we<br />working on?</h3>
+              <p>Choose a service to tailor your project discovery.</p>
+              <div className="service-picker">
+                {services.map((service) => {
+                  const index = fallbackServices.findIndex((item) => item.id === service.id);
+                  const Icon = serviceIcons[index >= 0 ? index : 7];
+                  return (
+                    <button key={service.id} className={`service-option ${selected?.id === service.id ? "service-active" : ""}`} onClick={() => chooseService(service)}>
+                      <span className="service-icon"><Icon size={16} /></span><span className="service-name">{service.name}</span>{selected?.id === service.id ? <Check size={15} className="selected-check" /> : <ArrowUpRight size={14} className="service-arrow" />}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="selection-status"><span className={selected ? "status-check" : "status-empty"}>{selected ? <Check size={11} /> : <span />}</span><div><strong>{selectedLabel}</strong><small>{notice}</small></div></div>
+            </aside>
+          </section>
+
+          <section className="bottom-grid" id="projects">
+            <div className="mini-card">
+              <div className="mini-icon violet"><Folders size={18} /></div><div><strong>Projects, organized</strong><p>Keep briefs, milestones and tasks in one place.</p></div><span className="coming-soon">COMING NEXT</span>
+            </div>
+            <div className="mini-card" id="proposals">
+              <div className="mini-icon blue"><FileText size={18} /></div><div><strong>Proposals, simplified</strong><p>Turn confirmed requirements into clear proposals.</p></div><span className="coming-soon">COMING NEXT</span>
+            </div>
+          </section>
+          <footer className="page-footer"><span>© 2026 NEXORA AI</span><span>Intelligent Project Management. Simplified.</span><a href="#security">Privacy & security <ArrowUpRight size={12} /></a></footer>
+        </div>
+      </main>
+    </div>
+  );
+}
