@@ -42,6 +42,7 @@ export default function App() {
   const [apiStatus, setApiStatus] = useState<"checking" | "online" | "offline">("checking");
   const [mobileMenu, setMobileMenu] = useState(false);
   const [notice, setNotice] = useState("Choose a service to begin shaping your project brief.");
+  const [isSending, setIsSending] = useState(false);
 
   useEffect(() => {
     fetch("/api/services")
@@ -58,9 +59,37 @@ export default function App() {
 
   const selectedLabel = useMemo(() => selected?.name ?? "Choose a service", [selected]);
 
+  async function askAssistant(value: string, serviceId: string | null = selected?.id ?? null) {
+    const clean = value.trim();
+    if (!clean || isSending) return;
+    const nextMessages: ChatMessage[] = [...messages, { id: Date.now(), role: "user", text: clean }];
+    setMessages(nextMessages);
+    setDraft("");
+    setIsSending(true);
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          service_id: serviceId,
+          messages: nextMessages.slice(-20).map(({ role, text }) => ({ role, content: text })),
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail ?? "Nexora could not respond.");
+      setMessages((current) => [...current, { id: Date.now() + 1, role: "assistant", text: data.reply }]);
+      setNotice("AI discovery is active. Your conversation is currently held in this browser session.");
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Something went wrong. Please try again.";
+      setMessages((current) => [...current, { id: Date.now() + 1, role: "assistant", text: message }]);
+    } finally {
+      setIsSending(false);
+    }
+  }
+
   async function chooseService(service: Service) {
     setSelected(service);
-    setNotice("Connecting your selection to the project intake service…");
+    setNotice("Starting your service-specific discovery…");
     try {
       const response = await fetch("/api/intake/start", {
         method: "POST",
@@ -70,24 +99,14 @@ export default function App() {
       if (!response.ok) throw new Error("Unable to start intake");
       const data = await response.json();
       setNotice(data.message ?? "Service selected.");
-      setMessages((current) => [
-        ...current,
-        { id: Date.now(), role: "assistant", text: `Great — let's explore your ${service.name.toLowerCase()} project. The service intake is selected. Live AI discovery questions are coming in the next development phase.` },
-      ]);
+      await askAssistant(`I'd like help with ${service.name}. Please start by asking me the most useful first discovery question.`, service.id);
     } catch {
       setNotice("The API is offline. Start the backend to connect service selection.");
     }
   }
 
   function sendMessage() {
-    const value = draft.trim();
-    if (!value) return;
-    setMessages((current) => [
-      ...current,
-      { id: Date.now(), role: "user", text: value },
-      { id: Date.now() + 1, role: "assistant", text: "Your message is visible in this interface preview. The live multilingual AI conversation will be connected in Phase 3." },
-    ]);
-    setDraft("");
+    void askAssistant(draft);
   }
 
   return (
@@ -165,6 +184,7 @@ export default function App() {
                     {message.role === "user" && <div className="user-message-avatar">A</div>}
                   </div>
                 ))}
+                {isSending && <div className="message-row assistant"><div className="message-avatar"><Sparkles size={14} /></div><div className="message-bubble typing-indicator">Nexora is thinking…</div></div>}
                 <div className="suggestion-row">
                   <span>Try asking</span>
                   {["I need a business website", "Help automate my workflow"].map((item) => <button key={item} onClick={() => setDraft(item)}>{item} <ArrowUpRight size={12} /></button>)}
@@ -172,9 +192,9 @@ export default function App() {
               </div>
               <div className="composer">
                 <textarea value={draft} onChange={(event) => setDraft(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); sendMessage(); } }} placeholder="Describe your project or ask a question…" rows={1} aria-label="Message your project assistant" />
-                <div className="composer-actions"><button className="attach-button" aria-label="Attach file" title="File uploads will be added in a future phase"><Paperclip size={17} /></button><span className="composer-hint">Shift + Enter for a new line</span><button className="send-button" onClick={sendMessage} disabled={!draft.trim()} aria-label="Send message"><Send size={16} /></button></div>
+                <div className="composer-actions"><button className="attach-button" aria-label="Attach file" title="File uploads will be added in a future phase"><Paperclip size={17} /></button><span className="composer-hint">Shift + Enter for a new line</span><button className="send-button" onClick={sendMessage} disabled={!draft.trim() || isSending} aria-label="Send message">{isSending ? <span className="send-spinner" /> : <Send size={16} />}</button></div>
               </div>
-              <div className="privacy-note"><ShieldCheck size={13} /> Your project details are handled with care. <span>Preview UI — AI replies are not connected yet.</span></div>
+              <div className="privacy-note"><ShieldCheck size={13} /> Your project details are handled with care. <span>{isSending ? "Nexora is thinking…" : "AI-powered discovery preview."}</span></div>
             </div>
             <aside className="assistant-aside">
               <div className="aside-label">PROJECT STARTER</div>
