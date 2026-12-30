@@ -31,6 +31,7 @@ const fallbackServices: Service[] = [
 ];
 
 const serviceIcons = [Globe2, Code2, WandSparkles, Folders, Palette, Video, Zap, CircleHelp];
+const isStaticPreview = import.meta.env.VITE_STATIC_PREVIEW === "true";
 
 export default function App() {
   const [services, setServices] = useState<Service[]>(fallbackServices);
@@ -45,6 +46,11 @@ export default function App() {
   const [isSending, setIsSending] = useState(false);
 
   useEffect(() => {
+    if (isStaticPreview) {
+      setApiStatus("offline");
+      setNotice("Public frontend preview. Connect a hosted API to enable live project discovery.");
+      return;
+    }
     fetch("/api/services")
       .then((response) => {
         if (!response.ok) throw new Error("API unavailable");
@@ -63,6 +69,11 @@ export default function App() {
     const clean = value.trim();
     if (!clean || isSending) return;
     const nextMessages: ChatMessage[] = [...messages, { id: Date.now(), role: "user", text: clean }];
+    if (isStaticPreview) {
+      setMessages([...nextMessages, { id: Date.now() + 1, role: "assistant", text: "Thanks for sharing your idea. This is the public NEXORA AI frontend preview; live AI discovery will be available after the backend is deployed." }]);
+      setDraft("");
+      return;
+    }
     setMessages(nextMessages);
     setDraft("");
     setIsSending(true);
@@ -89,6 +100,11 @@ export default function App() {
 
   async function chooseService(service: Service) {
     setSelected(service);
+    if (isStaticPreview) {
+      setNotice("Preview only — the backend will be connected in a later deployment.");
+      setMessages((current) => [...current, { id: Date.now(), role: "assistant", text: `${service.name} selected. This public site is currently a frontend preview; live AI discovery is not connected yet.` }]);
+      return;
+    }
     setNotice("Starting your service-specific discovery…");
     try {
       const response = await fetch("/api/intake/start", {
