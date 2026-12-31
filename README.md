@@ -46,6 +46,8 @@ A Render Blueprint is included in `render.yaml`. In Render, create a new Bluepri
 
 The API allows the published GitHub Pages origin and local Vite origins by default. Update `CORS_ORIGINS` if the frontend is hosted elsewhere. Never commit a real API key.
 
+After the Render service is live, copy its HTTPS service URL. In GitHub, open **Settings → Secrets and variables → Actions → Variables**, create a repository variable named `VITE_API_BASE_URL`, and set its value to that backend URL (without a trailing slash). Then open **Actions → Deploy NEXORA AI frontend to GitHub Pages → Run workflow** to rebuild the site with live API connectivity. Leave this variable empty to keep the site in preview mode.
+
 ## Frontend
 
 Install Node.js 20 or newer, then:
