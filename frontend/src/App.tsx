@@ -31,7 +31,8 @@ const fallbackServices: Service[] = [
 ];
 
 const serviceIcons = [Globe2, Code2, WandSparkles, Folders, Palette, Video, Zap, CircleHelp];
-const isStaticPreview = import.meta.env.VITE_STATIC_PREVIEW === "true";
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\\/$/, "");
+const isStaticPreview = import.meta.env.VITE_STATIC_PREVIEW === "true" && !API_BASE_URL;
 
 export default function App() {
   const [services, setServices] = useState<Service[]>(fallbackServices);
@@ -51,7 +52,7 @@ export default function App() {
       setNotice("Public frontend preview. Connect a hosted API to enable live project discovery.");
       return;
     }
-    fetch("/api/services")
+    fetch(`${API_BASE_URL}/api/services`)
       .then((response) => {
         if (!response.ok) throw new Error("API unavailable");
         return response.json();
@@ -78,7 +79,7 @@ export default function App() {
     setDraft("");
     setIsSending(true);
     try {
-      const response = await fetch("/api/chat", {
+      const response = await fetch(`${API_BASE_URL}/api/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -107,7 +108,7 @@ export default function App() {
     }
     setNotice("Starting your service-specific discovery…");
     try {
-      const response = await fetch("/api/intake/start", {
+      const response = await fetch(`${API_BASE_URL}/api/intake/start`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ service_id: service.id }),
