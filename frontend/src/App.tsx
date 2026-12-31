@@ -31,7 +31,8 @@ const fallbackServices: Service[] = [
 ];
 
 const serviceIcons = [Globe2, Code2, WandSparkles, Folders, Palette, Video, Zap, CircleHelp];
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\\/$/, "");
+const rawApiBase = import.meta.env.VITE_API_BASE_URL ?? "";
+const API_BASE_URL = rawApiBase.endsWith("/") ? rawApiBase.slice(0, -1) : rawApiBase;
 const isStaticPreview = import.meta.env.VITE_STATIC_PREVIEW === "true" && !API_BASE_URL;
 
 export default function App() {
