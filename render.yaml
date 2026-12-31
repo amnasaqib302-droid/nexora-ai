@@ -2,7 +2,7 @@ services:
   - type: web
     name: nexora-ai-api
     runtime: docker
-    plan: starter
+    plan: free
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
     healthCheckPath: /api/health
