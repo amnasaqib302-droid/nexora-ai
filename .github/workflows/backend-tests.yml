@@ -36,3 +36,6 @@ jobs:
         env:
           PYTHONPATH: ${{ github.workspace }}/backend
         run: pytest -q
+      - name: Build backend container
+        working-directory: backend
+        run: docker build -t nexora-ai-api:test .
