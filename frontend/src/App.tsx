@@ -5,7 +5,7 @@ import {
   Palette, Paperclip, Plus, Send, Settings2, ShieldCheck, Sparkles,
   Laptop, BriefcaseBusiness, PenLine, NotebookText, Coffee, Calculator,
   ClipboardList, Smartphone, Headphones, FileText as OfficeFile,
-  Video, WandSparkles, X, Zap,
+  Video, WandSparkles, X, Zap, GripVertical,
 } from "lucide-react";
 
 type Service = {
@@ -46,6 +46,9 @@ export default function App() {
   const [draft, setDraft] = useState("");
   const [apiStatus, setApiStatus] = useState<"checking" | "online" | "offline">("checking");
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [sidebarOffset, setSidebarOffset] = useState({ x: 0, y: 0 });
+  const [dragStart, setDragStart] = useState<{ x: number; y: number; ox: number; oy: number } | null>(null);
   const [notice, setNotice] = useState("Choose a service to begin shaping your project brief.");
   const [isSending, setIsSending] = useState(false);
 
@@ -175,7 +178,7 @@ export default function App() {
         </div>
         <header className="topbar">
           <div className="topbar-left">
-            <button className="icon-button mobile-menu-button" onClick={() => setMobileMenu(true)} aria-label="Open menu"><Menu size={19} /></button>
+            <button className="icon-button mobile-menu-button" onClick={() => setMobileMenu(true)} aria-label="Open menu"><Menu size={19} /></button>\n            <button className="icon-button desktop-sidebar-toggle" onClick={() => setSidebarCollapsed((v) => !v)} aria-label="Toggle sidebar" title="Open / close sidebar"><Menu size={19} /></button>
             <div className="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
           </div>
           <div className="topbar-right">
