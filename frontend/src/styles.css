@@ -26,3 +26,23 @@ body{background:#FFFAFA;color:#210B0E}
 .mini-icon.blue{background:#FFF1E4;color:#A96B3F}
 .page-footer a,.eyebrow{color:#9B5367}
 @media(hover:hover){.nav-item:hover{background:#FFF4F6;color:#712C3E}}
+
+
+/* Floating premium business-office background */
+.main-area{position:relative;isolation:isolate;overflow:hidden}
+.office-float-layer{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:.72}
+.topbar,.page-content{position:relative;z-index:1}
+.office-float{position:absolute;display:grid;place-items:center;color:#712C3E;opacity:.12;filter:drop-shadow(0 8px 14px #712C3E16);animation:office-drift 17s ease-in-out infinite;will-change:transform}
+.office-laptop{top:13%;left:5%;animation-duration:21s;transform:rotate(-13deg)}
+.office-bag{top:26%;right:5%;animation-duration:24s;animation-delay:-7s;transform:rotate(12deg)}
+.office-pen{top:52%;left:2%;animation-duration:19s;animation-delay:-4s;transform:rotate(38deg)}
+.office-notebook{top:72%;right:8%;animation-duration:22s;animation-delay:-11s;transform:rotate(-14deg)}
+.office-coffee{top:83%;left:17%;animation-duration:25s;animation-delay:-5s;transform:rotate(9deg)}
+.office-calculator{top:41%;right:16%;animation-duration:20s;animation-delay:-13s;transform:rotate(-11deg)}
+.office-clipboard{top:8%;right:31%;animation-duration:23s;animation-delay:-3s;transform:rotate(10deg)}
+.office-phone{top:62%;right:2%;animation-duration:18s;animation-delay:-9s;transform:rotate(15deg)}
+.office-headphones{top:90%;right:37%;animation-duration:26s;animation-delay:-15s;transform:rotate(-8deg)}
+.office-file{top:33%;left:26%;animation-duration:22s;animation-delay:-10s;transform:rotate(8deg)}
+@keyframes office-drift{0%,100%{translate:0 0;rotate:0deg}25%{translate:12px -17px;rotate:5deg}50%{translate:-8px -28px;rotate:-4deg}75%{translate:10px -10px;rotate:3deg}}
+@media(prefers-reduced-motion:reduce){.office-float{animation:none}}
+@media(max-width:800px){.office-float-layer{opacity:.42}.office-float{scale:.78}}
