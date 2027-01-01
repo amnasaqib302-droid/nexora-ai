@@ -162,16 +162,16 @@ export default function App() {
 
       <main className="main-area" id="overview">
         <div className="office-float-layer" aria-hidden="true">
-          <span className="office-float office-laptop"><Laptop size={38} /></span>
-          <span className="office-float office-bag"><BriefcaseBusiness size={34} /></span>
-          <span className="office-float office-pen"><PenLine size={29} /></span>
-          <span className="office-float office-notebook"><NotebookText size={33} /></span>
-          <span className="office-float office-coffee"><Coffee size={30} /></span>
-          <span className="office-float office-calculator"><Calculator size={31} /></span>
-          <span className="office-float office-clipboard"><ClipboardList size={34} /></span>
-          <span className="office-float office-phone"><Smartphone size={29} /></span>
-          <span className="office-float office-headphones"><Headphones size={34} /></span>
-          <span className="office-float office-file"><OfficeFile size={30} /></span>
+          <span className="office-float office-laptop"><i className="real-laptop"><i className="laptop-screen" /><i className="laptop-base" /></i></span>
+          <span className="office-float office-bag"><i className="real-bag"><i className="bag-handle" /><i className="bag-pocket" /></i></span>
+          <span className="office-float office-pen"><i className="real-pen"><i /></i></span>
+          <span className="office-float office-notebook"><i className="real-notebook"><i className="notebook-lines" /></i></span>
+          <span className="office-float office-coffee"><i className="real-cup"><i className="cup-handle" /><i className="cup-coffee" /></i></span>
+          <span className="office-float office-calculator"><i className="real-calculator"><i className="calc-screen" /><i className="calc-keys" /></i></span>
+          <span className="office-float office-clipboard"><i className="real-clipboard"><i className="clip-top" /><i className="clip-lines" /></i></span>
+          <span className="office-float office-phone"><i className="real-phone"><i /></i></span>
+          <span className="office-float office-headphones"><i className="real-headphones"><i /><b /><em /></i></span>
+          <span className="office-float office-file"><i className="real-doc"><i /><i /><i /></i></span>
         </div>
         <header className="topbar">
           <div className="topbar-left">
