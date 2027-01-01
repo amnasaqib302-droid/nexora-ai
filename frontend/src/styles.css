@@ -105,3 +105,52 @@ body{background:#FFFAFA;color:#210B0E}
  .assistant-aside{background:linear-gradient(145deg,#241518e0,#321c25d9)}
 }
 @media(max-width:800px){.office-float{width:78px;height:70px}.real-laptop{scale:.8}.office-float-layer{opacity:.78}}
+
+
+/* NEXORA dark executive workspace — dark is the default visual mode */
+:root{color-scheme:dark;--ink:#F8EDEF;--muted:#C2A8AE;--line:#57343D;--purple:#EA92A4;--purple-dark:#712C3E;--pale:#38232A;background:#160B0D}
+html,body,#root{min-height:100%;background:#160B0D!important;color:#F8EDEF!important}
+body{background:radial-gradient(ellipse at 72% 12%,#3A1D28 0%,#211116 38%,#160B0D 78%)!important;color:#F8EDEF!important}
+.sidebar{background:rgba(25,12,16,.94)!important;border-right:1px solid #57343D!important;color:#F8EDEF}
+.main-area{background:transparent!important;color:#F8EDEF}
+.topbar{background:rgba(25,12,16,.74)!important;border-bottom:1px solid #57343D!important;backdrop-filter:blur(18px)}
+.page-content{color:#F8EDEF}
+.breadcrumb,.welcome-row h1,.assistant-main h2,.assistant-aside h3,.mini-card strong,.selection-status strong,.nav-item,.sidebar-brand,.panel-heading h2{color:#F8EDEF!important}
+.welcome-row p,.panel-heading p,.assistant-aside>p,.mini-card p,.selection-status small,.composer-hint,.privacy-note,.page-footer{color:#B99FA5!important}
+.welcome-row h1 span,.eyebrow,.page-footer a{color:#EA92A4!important}
+.assistant-panel,.mini-card,.assistant-aside,.chat-window,.composer,.art-chip,.security-card{background:rgba(39,22,28,.68)!important;border:1px solid rgba(211,149,197,.24)!important;backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;box-shadow:0 16px 42px #0005,inset 0 1px 0 #ffffff0b!important}
+.assistant-aside{background:linear-gradient(145deg,rgba(49,27,35,.76),rgba(31,17,22,.68))!important;border-left-color:#57343D!important}
+.service-option{background:rgba(255,255,255,.035)!important;border:1px solid rgba(211,149,197,.16)!important;color:#E7D5D9!important}
+.service-option:hover,.service-active{background:rgba(234,146,164,.12)!important;border-color:#EA92A4!important}
+.service-icon,.assistant-badge,.message-avatar,.help-icon,.mini-icon.violet{background:#4A2834!important;color:#F2A9B8!important}
+.mini-icon.blue{background:#463026!important;color:#FAB67C!important}
+.message-row.user .message-bubble{background:linear-gradient(135deg,#8E4056,#642A3A)!important;color:#fff!important}
+.message-row.assistant .message-bubble{background:rgba(255,255,255,.075)!important;color:#F8EDEF!important;border:1px solid #57343D}
+.composer{background:rgba(22,11,13,.82)!important}
+.composer textarea{color:#FFF1F3!important}
+.composer textarea::placeholder{color:#A98C94!important}
+.nav-item:hover,.nav-item.active{background:rgba(234,146,164,.12)!important;color:#F5B2C0!important}
+.new-project,.send-button{background:linear-gradient(135deg,#EA92A4,#8B3D53)!important;color:#210B0E!important}
+.beta-pill,.coming-soon{background:rgba(211,149,197,.13)!important;color:#E7A9CE!important}
+.selection-status{border-top-color:#57343D!important}
+.mobile-scrim{background:#080507b8!important}
+
+/* Objects are free-floating desk items — no tiles/cards behind them */
+.office-float-layer{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:1!important}
+.office-float{width:auto!important;height:auto!important;border:0!important;border-radius:0!important;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;opacity:.82!important;filter:drop-shadow(0 12px 14px #0008)!important}
+.office-float:before{content:none!important}
+.office-laptop{top:15%;left:5%}
+.office-bag{top:28%;right:7%}
+.office-pen{top:54%;left:4%}
+.office-notebook{top:74%;right:11%}
+.office-coffee{top:82%;left:19%}
+.office-calculator{top:43%;right:19%}
+.office-clipboard{top:9%;right:34%}
+.office-phone{top:64%;right:3%}
+.office-headphones{top:88%;right:39%}
+.office-file{top:35%;left:28%}
+.office-float .real-laptop,.office-float .real-bag,.office-float .real-pen,.office-float .real-notebook,.office-float .real-cup,.office-float .real-calculator,.office-float .real-clipboard,.office-float .real-phone,.office-float .real-headphones,.office-float .real-doc{filter:drop-shadow(0 8px 9px #0009)}
+.office-float{animation:office-drift 19s ease-in-out infinite!important}
+@keyframes office-drift{0%,100%{translate:0 0;rotate:-3deg}25%{translate:14px -18px;rotate:3deg}50%{translate:-9px -30px;rotate:-2deg}75%{translate:11px -12px;rotate:2deg}}
+@media(max-width:800px){.office-float-layer{opacity:.52!important}.office-float{scale:.68}.office-laptop{left:2%}.office-bag{right:2%}}
+@media(prefers-reduced-motion:reduce){.office-float{animation:none!important}}
