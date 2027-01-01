@@ -46,3 +46,62 @@ body{background:#FFFAFA;color:#210B0E}
 @keyframes office-drift{0%,100%{translate:0 0;rotate:0deg}25%{translate:12px -17px;rotate:5deg}50%{translate:-8px -28px;rotate:-4deg}75%{translate:10px -10px;rotate:3deg}}
 @media(prefers-reduced-motion:reduce){.office-float{animation:none}}
 @media(max-width:800px){.office-float-layer{opacity:.42}.office-float{scale:.78}}
+
+
+/* Realistic miniature office objects + translucent glass cards */
+.office-float{width:104px;height:88px;border:1px solid #D395C54A;border-radius:18px;background:linear-gradient(145deg,#ffffff9c,#FCEEF18a);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 15px 35px #712C3E16,inset 0 1px 0 #ffffffc9;opacity:.84;filter:drop-shadow(0 7px 9px #712C3E12)}
+.office-float i{display:block;position:relative;font-style:normal}
+.real-laptop{width:66px;height:48px}
+.laptop-screen{width:58px;height:39px;margin:auto;border:3px solid #6E4A51;border-radius:6px 6px 3px 3px;background:linear-gradient(145deg,#D395C5,#EA92A4 48%,#FAB67C);box-shadow:inset 0 0 0 2px #fff8}
+.laptop-screen:after{content:"";position:absolute;inset:7px 9px;background:linear-gradient(135deg,#fff8,transparent 65%);border-radius:2px}
+.laptop-base{width:68px;height:6px;margin:-1px auto 0;background:linear-gradient(#E7D9DA,#8B6870);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);border-radius:0 0 5px 5px}
+.real-bag{width:52px;height:48px;margin:20px auto 0;border-radius:9px 9px 12px 12px;background:linear-gradient(120deg,#9B5967,#542630 70%);box-shadow:inset 5px 0 7px #ffffff26,0 5px 8px #210B0E22}
+.bag-handle{position:absolute!important;width:23px;height:15px;border:4px solid #76515A;border-bottom:0;border-radius:9px 9px 0 0;top:-14px;left:14px}
+.bag-pocket{position:absolute!important;left:9px;right:9px;bottom:7px;height:17px;border-radius:4px;background:linear-gradient(110deg,#B97C87,#7B3B4B);border:1px solid #ffffff30}
+.real-pen{width:10px;height:58px;margin:auto;border-radius:7px;background:linear-gradient(90deg,#75404C,#EA92A4 35%,#8E4D5C 78%,#512630);transform:rotate(34deg);box-shadow:2px 3px 5px #210B0E35}
+.real-pen:before{content:"";position:absolute;top:-7px;left:2px;width:6px;height:10px;background:linear-gradient(90deg,#C9B9BA,#fff,#8D777A);border-radius:4px 4px 1px 1px}
+.real-pen:after{content:"";position:absolute;bottom:-8px;left:2px;border-left:3px solid transparent;border-right:3px solid transparent;border-top:9px solid #5C3A40}
+.real-notebook{width:49px;height:60px;margin:auto;border-radius:5px;background:linear-gradient(110deg,#D395C5,#A76591 65%,#754263);box-shadow:inset 5px 0 0 #ffffff2a,3px 5px 8px #210B0E28;transform:rotate(-8deg)}
+.real-notebook:before{content:"";position:absolute;left:7px;top:0;bottom:0;border-left:2px solid #ffffff55}
+.notebook-lines{position:absolute!important;left:14px;right:7px;top:18px;height:25px;background:repeating-linear-gradient(to bottom,transparent 0 6px,#fff8 6px 7px)}
+.real-cup{width:39px;height:37px;margin:22px auto 0;border-radius:4px 4px 13px 13px;background:linear-gradient(100deg,#fff,#F1D8D0 55%,#CFAEAA);box-shadow:inset -5px 0 7px #8D596322,0 5px 7px #210B0E20}
+.cup-handle{position:absolute!important;right:-13px;top:7px;width:17px;height:19px;border:4px solid #E9D1CD;border-left:0;border-radius:0 12px 12px 0}
+.cup-coffee{position:absolute!important;left:4px;right:4px;top:3px;height:5px;border-radius:50%;background:linear-gradient(90deg,#5B3028,#A36A4F)}
+.real-calculator{width:42px;height:59px;margin:auto;border-radius:7px;background:linear-gradient(130deg,#58515A,#29232B);padding:7px 5px;box-shadow:inset 2px 2px 5px #ffffff35,3px 5px 8px #210B0E25}
+.calc-screen{height:12px;border-radius:2px;background:linear-gradient(90deg,#D8E4D2,#A8C3AA);box-shadow:inset 0 1px 3px #43534B}
+.calc-keys{margin-top:5px;height:28px;background:radial-gradient(circle,#E9DDE0 0 2px,transparent 2.7px) 0 0/10px 9px}
+.real-clipboard{width:47px;height:60px;margin:auto;border-radius:5px;background:linear-gradient(110deg,#F8F1E8,#D8C8B9);box-shadow:2px 5px 8px #210B0E25}
+.clip-top{position:absolute!important;top:-4px;left:14px;width:19px;height:9px;border-radius:4px 4px 2px 2px;background:linear-gradient(#B9A6A4,#6E565B)}
+.clip-lines{position:absolute!important;top:17px;left:9px;right:8px;height:31px;background:repeating-linear-gradient(to bottom,#A68B8A 0 1px,transparent 1px 8px)}
+.real-phone{width:34px;height:61px;margin:auto;border:3px solid #65515A;border-radius:9px;background:linear-gradient(145deg,#D395C5,#EA92A4 55%,#FAB67C);box-shadow:inset 0 0 0 2px #ffffff70,3px 5px 8px #210B0E24}
+.real-phone:before{content:"";position:absolute;top:4px;left:10px;width:8px;height:2px;border-radius:3px;background:#62434B}
+.real-phone:after{content:"";position:absolute;bottom:4px;left:13px;width:4px;height:4px;border-radius:50%;background:#fff9}
+.real-headphones{width:53px;height:54px;margin:auto}
+.real-headphones:before{content:"";position:absolute;left:6px;top:2px;width:40px;height:43px;border:6px solid #65404A;border-bottom:0;border-radius:25px 25px 0 0}
+.real-headphones i{position:absolute;left:2px;top:27px;width:13px;height:22px;border-radius:5px;background:linear-gradient(90deg,#542630,#D395C5)}
+.real-headphones b{position:absolute;right:0;top:27px;width:13px;height:22px;border-radius:5px;background:linear-gradient(90deg,#D395C5,#542630)}
+.real-doc{width:50px;height:57px;margin:auto}
+.real-doc i{position:absolute;width:36px;height:48px;left:6px;top:5px;border:1px solid #D5C3C4;border-radius:3px;background:linear-gradient(145deg,#fff,#F7E9E8);box-shadow:1px 3px 5px #210B0E20}
+.real-doc i:nth-child(1){transform:rotate(-10deg) translate(-4px,1px)}
+.real-doc i:nth-child(2){transform:rotate(7deg) translate(3px,0)}
+.real-doc i:nth-child(3){background:linear-gradient(#fff,#FCEEF1);transform:rotate(0)}
+.real-doc i:nth-child(3):after{content:"";position:absolute;left:6px;right:6px;top:15px;height:20px;background:repeating-linear-gradient(to bottom,#BFA8AC 0 1px,transparent 1px 6px)}
+/* Give every visible panel/card a soft translucent glass finish */
+.assistant-panel,.assistant-aside,.mini-card,.service-option,.chat-window,.composer,.art-chip,.security-card,.nav-item.active{
+ background-color:rgba(255,250,250,.76);
+ backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)
+}
+.assistant-panel,.mini-card,.composer{border-color:#D395C55c;box-shadow:0 14px 38px #712C3E12,inset 0 1px 0 #ffffffc9}
+.assistant-aside{background:linear-gradient(145deg,#FFFAFAc9,#FCEEF1b8)}
+.service-option{background-color:#ffffff42;border-color:#D395C52b}
+.service-option:hover,.service-active{background-color:#FCEEF1c9}
+.chat-window{background-color:#ffffff68;border:1px solid #D395C52b;border-radius:13px}
+.composer{background-color:#ffffffb8}
+.mini-card{background-color:#ffffffa8}
+.office-float-layer{opacity:.92}
+@media(prefers-color-scheme:dark){
+ .office-float{background:linear-gradient(145deg,#35232bbd,#241518ad);border-color:#D395C54a}
+ .assistant-panel,.assistant-aside,.mini-card,.service-option,.chat-window,.composer,.art-chip{background-color:rgba(36,21,24,.76);border-color:#D395C53b}
+ .assistant-aside{background:linear-gradient(145deg,#241518e0,#321c25d9)}
+}
+@media(max-width:800px){.office-float{width:78px;height:70px}.real-laptop{scale:.8}.office-float-layer{opacity:.78}}
