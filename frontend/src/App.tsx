@@ -3,6 +3,8 @@ import {
   ArrowUpRight, AudioLines, Bot, Check, ChevronDown, CircleHelp,
   Code2, FileText, Folders, Globe2, LayoutDashboard, Menu, MessageSquare,
   Palette, Paperclip, Plus, Send, Settings2, ShieldCheck, Sparkles,
+  Laptop, BriefcaseBusiness, PenLine, NotebookText, Coffee, Calculator,
+  ClipboardList, Smartphone, Headphones, FileText as OfficeFile,
   Video, WandSparkles, X, Zap,
 } from "lucide-react";
 
@@ -159,6 +161,18 @@ export default function App() {
       {mobileMenu && <button className="mobile-scrim" onClick={() => setMobileMenu(false)} aria-label="Close navigation" />}
 
       <main className="main-area" id="overview">
+        <div className="office-float-layer" aria-hidden="true">
+          <span className="office-float office-laptop"><Laptop size={38} /></span>
+          <span className="office-float office-bag"><BriefcaseBusiness size={34} /></span>
+          <span className="office-float office-pen"><PenLine size={29} /></span>
+          <span className="office-float office-notebook"><NotebookText size={33} /></span>
+          <span className="office-float office-coffee"><Coffee size={30} /></span>
+          <span className="office-float office-calculator"><Calculator size={31} /></span>
+          <span className="office-float office-clipboard"><ClipboardList size={34} /></span>
+          <span className="office-float office-phone"><Smartphone size={29} /></span>
+          <span className="office-float office-headphones"><Headphones size={34} /></span>
+          <span className="office-float office-file"><OfficeFile size={30} /></span>
+        </div>
         <header className="topbar">
           <div className="topbar-left">
             <button className="icon-button mobile-menu-button" onClick={() => setMobileMenu(true)} aria-label="Open menu"><Menu size={19} /></button>
