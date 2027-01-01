@@ -154,3 +154,48 @@ body{background:radial-gradient(ellipse at 72% 12%,#3A1D28 0%,#211116 38%,#160B0
 @keyframes office-drift{0%,100%{translate:0 0;rotate:-3deg}25%{translate:14px -18px;rotate:3deg}50%{translate:-9px -30px;rotate:-2deg}75%{translate:11px -12px;rotate:2deg}}
 @media(max-width:800px){.office-float-layer{opacity:.52!important}.office-float{scale:.68}.office-laptop{left:2%}.office-bag{right:2%}}
 @media(prefers-reduced-motion:reduce){.office-float{animation:none!important}}
+
+
+/* Sidebar controls: draggable header, compact rail and floating glass surfaces */
+.brand{cursor:grab;touch-action:none;user-select:none}
+.brand:active{cursor:grabbing}
+.drag-handle{margin-left:auto;border:0;background:transparent;color:#DFA0B1;padding:5px 2px;display:grid;place-items:center;cursor:grab;touch-action:none}
+.collapse-sidebar{display:grid;color:#EAA0B1;padding:5px}
+.desktop-sidebar-toggle{display:grid}
+.mobile-menu-button{display:none}
+.sidebar{transition:width .24s ease,background .24s ease;overflow-x:hidden}
+.brand-mark{position:relative;overflow:hidden}
+.brand-mark svg{filter:drop-shadow(0 1px 2px #210b0e66)}
+.brand-mark:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;top:8px;right:8px;box-shadow:-14px 0 0 #fff}
+.assistant-panel{background:rgba(39,22,28,.42)!important}
+.assistant-main{background:rgba(22,11,13,.16)}
+.assistant-aside{background:rgba(31,17,22,.34)!important}
+.mini-card{background:rgba(39,22,28,.34)!important}
+.chat-window{background:rgba(17,9,12,.27)!important}
+.composer{background:rgba(22,11,13,.46)!important}
+.service-option{background:rgba(255,255,255,.025)!important}
+.service-option:hover,.service-active{background:rgba(234,146,164,.10)!important}
+.art-chip{background:rgba(39,22,28,.42)!important}
+.assistant-panel,.assistant-aside,.mini-card,.chat-window,.composer,.service-option,.art-chip{
+ backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important;
+}
+@media(min-width:801px){
+ .sidebar-collapsed .sidebar{width:78px!important;padding:20px 10px 14px}
+ .sidebar-collapsed .main-area{margin-left:78px!important}
+ .sidebar-collapsed .brand{padding:0 8px 25px;justify-content:center;gap:0;flex-wrap:wrap}
+ .sidebar-collapsed .brand-copy,.sidebar-collapsed .nav-label,.sidebar-collapsed .help-card,.sidebar-collapsed .profile-copy,.sidebar-collapsed .profile-row>svg{display:none!important}
+ .sidebar-collapsed .brand-mark{flex:none}
+ .sidebar-collapsed .drag-handle{display:none}
+ .sidebar-collapsed .collapse-sidebar{margin:10px auto 0}
+ .sidebar-collapsed .new-project{width:43px;height:42px;padding:0;justify-content:center;font-size:0;gap:0}
+ .sidebar-collapsed .new-project span{display:none}
+ .sidebar-collapsed .nav-item{justify-content:center;padding:0;font-size:0;gap:0}
+ .sidebar-collapsed .nav-item svg{flex:none}
+ .sidebar-collapsed .nav-dot{display:none}
+ .sidebar-collapsed .profile-row{justify-content:center;padding:14px 0 0}
+}
+@media(max-width:800px){
+ .desktop-sidebar-toggle,.drag-handle,.collapse-sidebar{display:none!important}
+ .sidebar{translate:0 0!important}
+ .sidebar .brand{cursor:default;touch-action:auto}
+}
