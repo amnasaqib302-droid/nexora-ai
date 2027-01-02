@@ -3,6 +3,7 @@
 The API supports service discovery and AI-assisted requirements intake.
 Commercial estimates, proposals, and approvals remain under human control.
 """
+import logging
 import os
 from pathlib import Path
 
@@ -17,7 +18,8 @@ load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 from .ai_prompts import BASE_ASSISTANT_POLICY
 from .services import SERVICE_CATALOG
 
-APP_VERSION = "0.4.0"
+APP_VERSION = "0.4.1"
+logger = logging.getLogger("nexora.ai")
 DEFAULT_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
@@ -151,8 +153,11 @@ for passwords, payment card details, or unnecessary sensitive personal data.
         if not answer:
             raise RuntimeError("The AI provider returned an empty response.")
         return {"reply": answer}
-    except Exception:
+    except Exception as exc:
+        # Record provider failures without ever logging the API key.
+        safe_error = str(exc).replace(api_key, "[REDACTED]")[:500]
+        logger.error("AI provider request failed (%s): %s", type(exc).__name__, safe_error)
         raise HTTPException(
             status_code=502,
-            detail="Nexora could not reach the AI service. Please try again shortly.",
+            detail="Nexora's AI provider request failed. Please try again shortly.",
         )
