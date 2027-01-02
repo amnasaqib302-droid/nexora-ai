@@ -297,3 +297,116 @@ body{
  .sidebar{transform:translateX(-100%)}
  .sidebar.sidebar-open{transform:translateX(0)!important}
 }
+
+
+/* Visual refinement — premium, restrained product dashboard */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{font-family:'DM Sans',Inter,system-ui,sans-serif;font-synthesis:none;text-rendering:optimizeLegibility}
+h1,h2,h3,.brand strong,.nav-label,.eyebrow{font-family:Manrope,'DM Sans',sans-serif}
+body{letter-spacing:-.012em}
+.app-shell{isolation:isolate}
+.sidebar{
+ width:264px!important;padding:25px 18px 16px!important;
+ background:linear-gradient(180deg,rgba(26,12,17,.96),rgba(19,9,13,.94))!important;
+ border-right:1px solid rgba(238,170,184,.13)!important;
+}
+.brand{min-height:52px;padding:0 7px 26px!important;gap:11px!important}
+.brand-mark{width:40px;height:40px;border-radius:13px!important;display:grid;place-items:center;background:linear-gradient(145deg,#EA92A4,#8C3D55)!important;color:#240E14!important;box-shadow:0 8px 22px #EA92A433}
+.brand-mark:after{display:none}
+.brand strong{font-size:16px;letter-spacing:.025em}
+.brand small{font-size:9px;letter-spacing:.16em;color:#A98B93}
+.new-project{width:100%;min-height:44px;border-radius:12px!important;justify-content:center;box-shadow:0 8px 24px #8B3D5333;font-weight:700}
+.nav-label{font-size:9px!important;letter-spacing:.18em!important;color:#987A83!important;margin:26px 10px 10px!important}
+.side-nav{gap:5px!important}
+.nav-item{min-height:41px;border-radius:10px!important;padding:0 12px!important;font-size:12.5px!important;font-weight:500;transition:background .18s,border-color .18s,color .18s}
+.nav-item.active{box-shadow:inset 2px 0 #EA92A4;background:linear-gradient(90deg,rgba(234,146,164,.15),rgba(234,146,164,.045))!important}
+.sidebar-bottom{margin-top:auto}
+.help-card{padding:15px!important;border-radius:14px!important;background:linear-gradient(145deg,rgba(234,146,164,.09),rgba(255,255,255,.025))!important}
+.profile-row{border-top:1px solid rgba(234,146,164,.13)!important;margin-top:15px;padding-top:15px!important}
+.main-area{min-width:0}
+.topbar{height:70px!important;padding:0 34px!important;background:rgba(20,9,13,.76)!important}
+.topbar-left,.topbar-right{gap:15px}
+.desktop-sidebar-toggle{width:38px;height:38px;border:1px solid rgba(234,146,164,.16)!important;border-radius:11px;background:rgba(255,255,255,.035)!important}
+.breadcrumb{font-size:12px}
+.page-content{max-width:1440px!important;padding:38px 42px 24px!important;margin:0 auto}
+.welcome-row{align-items:center;min-height:195px;margin-bottom:28px!important}
+.eyebrow{font-size:9px!important;letter-spacing:.22em!important;font-weight:800}
+.welcome-row h1{font-size:clamp(35px,4vw,51px)!important;line-height:1.08!important;letter-spacing:-.055em!important;margin:14px 0 12px!important}
+.welcome-copy{font-size:14px!important;max-width:440px;line-height:1.7}
+.welcome-art{transform:scale(.92);transform-origin:center right}
+.assistant-panel{
+ display:grid!important;grid-template-columns:minmax(0,1.65fr) minmax(280px,.85fr)!important;
+ border-radius:22px!important;overflow:hidden;
+ background:linear-gradient(135deg,rgba(43,23,31,.68),rgba(25,13,18,.58))!important;
+ border:1px solid rgba(238,170,184,.18)!important;
+ box-shadow:0 28px 80px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.055)!important;
+}
+.assistant-main{padding:25px 27px!important;min-width:0}
+.panel-heading{gap:13px!important;padding-bottom:20px!important}
+.assistant-badge{width:42px!important;height:42px!important;border-radius:13px!important}
+.panel-heading h2{font-size:16px!important;letter-spacing:-.025em}
+.panel-heading p{font-size:11.5px!important;line-height:1.55}
+.beta-pill{margin-left:auto;font-size:8px!important;letter-spacing:.12em;padding:7px 9px!important;border-radius:30px}
+.chat-window{min-height:275px!important;border-radius:15px!important;padding:17px!important}
+.chat-day{font-size:8px!important;letter-spacing:.18em;color:#9F818A}
+.message-bubble{font-size:12px!important;line-height:1.65!important;border-radius:13px!important;padding:11px 14px!important;max-width:min(88%,520px)}
+.message-avatar,.user-message-avatar{width:29px!important;height:29px!important;border-radius:10px!important}
+.suggestion-row{flex-wrap:wrap;gap:8px!important;margin-top:17px!important}
+.suggestion-row button{border-radius:9px!important;font-size:10px!important;padding:8px 10px!important}
+.composer{margin-top:12px!important;border-radius:15px!important;padding:13px 14px!important}
+.composer textarea{font:12px 'DM Sans',sans-serif!important;min-height:34px}
+.composer-actions{align-items:center}
+.send-button{width:37px!important;height:37px!important;border-radius:11px!important;box-shadow:0 7px 18px #EA92A433}
+.privacy-note{font-size:9px!important;margin-top:12px!important}
+.assistant-aside{padding:25px 22px!important;min-width:0}
+.aside-label{font-size:8px!important;letter-spacing:.2em;color:#C58D9B!important;font-weight:700}
+.assistant-aside h3{font-size:25px!important;line-height:1.12!important;letter-spacing:-.045em!important;margin:11px 0 9px!important}
+.assistant-aside>p{font-size:11px!important;line-height:1.6!important}
+.service-picker{gap:7px!important;margin-top:18px!important}
+.service-option{min-height:42px!important;border-radius:10px!important;padding:7px 9px!important;display:flex;align-items:center;gap:9px}
+.service-icon{width:27px!important;height:27px!important;border-radius:8px!important;flex:none}
+.service-name{font-size:10.5px!important;font-weight:600;line-height:1.25}
+.selection-status{margin-top:16px!important;padding-top:13px!important;gap:9px}
+.selection-status strong{font-size:10px!important}
+.selection-status small{font-size:9px!important;line-height:1.45}
+.bottom-grid{gap:14px!important;margin-top:18px!important}
+.mini-card{border-radius:16px!important;padding:18px!important;min-height:92px}
+.mini-card strong{font-size:12px!important}
+.mini-card p{font-size:10.5px!important;line-height:1.55}
+.mini-icon{width:36px!important;height:36px!important;border-radius:11px!important}
+.coming-soon{font-size:7px!important;letter-spacing:.12em;border-radius:20px;padding:6px 8px}
+.page-footer{padding-top:24px!important;font-size:9px!important}
+.office-float{opacity:.48!important;filter:drop-shadow(0 14px 18px #0009)!important}
+.office-float-layer{mask-image:linear-gradient(90deg,#000 0%,#000 65%,transparent 100%)}
+.sidebar-collapsed{width:76px!important;padding:20px 10px 14px!important}
+.sidebar-collapsed .brand{padding:0 0 24px!important;justify-content:center!important}
+.sidebar-collapsed .brand>div:nth-child(2),.sidebar-collapsed .new-project span,.sidebar-collapsed .nav-label,.sidebar-collapsed .sidebar-bottom .help-card,.sidebar-collapsed .profile-copy,.sidebar-collapsed .profile-row>svg{display:none!important}
+.sidebar-collapsed .new-project{width:42px!important;min-height:42px!important;margin:0 auto 12px!important;padding:0!important;font-size:0!important}
+.sidebar-collapsed .nav-item{justify-content:center!important;padding:0!important;font-size:0!important;gap:0!important}
+.sidebar-collapsed .nav-item svg{width:18px;height:18px;flex:none}
+.sidebar-collapsed .profile-row{justify-content:center!important}
+.app-shell:has(.sidebar-collapsed) .main-area{margin-left:76px!important}
+@media(max-width:1050px){
+ .page-content{padding:30px 24px 22px!important}
+ .assistant-panel{grid-template-columns:minmax(0,1.4fr) minmax(260px,.9fr)!important}
+ .assistant-main{padding:21px!important}
+ .assistant-aside{padding:22px 17px!important}
+}
+@media(max-width:800px){
+ .sidebar{width:270px!important;transform:translateX(-110%)!important;z-index:50}
+ .sidebar.sidebar-open{transform:translateX(0)!important}
+ .topbar{height:60px!important;padding:0 17px!important}
+ .mobile-menu-button{display:grid!important;width:38px;height:38px;border:1px solid rgba(234,146,164,.16);border-radius:10px}
+ .desktop-sidebar-toggle{display:none!important}
+ .page-content{padding:25px 16px 20px!important}
+ .welcome-row{min-height:0;margin-bottom:20px!important}
+ .welcome-row h1{font-size:36px!important}
+ .welcome-art{display:none}
+ .assistant-panel{display:flex!important;flex-direction:column!important}
+ .assistant-main{padding:18px!important}
+ .assistant-aside{border-left:0!important;border-top:1px solid rgba(234,146,164,.14)!important;padding:20px!important}
+ .beta-pill{display:none}
+ .bottom-grid{grid-template-columns:1fr!important}
+ .office-float-layer{opacity:.25!important}
+ .app-shell:has(.sidebar-collapsed) .main-area{margin-left:0!important}
+}
