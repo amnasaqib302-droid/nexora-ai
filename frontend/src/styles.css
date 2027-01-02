@@ -199,3 +199,101 @@ body{background:radial-gradient(ellipse at 72% 12%,#3A1D28 0%,#211116 38%,#160B0
  .sidebar{translate:0 0!important}
  .sidebar .brand{cursor:default;touch-action:auto}
 }
+
+
+/* NEXORA dark glass workspace + usable sidebar controls */
+:root{
+  color-scheme:dark;
+  --ink:#F8EDEF;--muted:#B99BA2;--line:rgba(234,146,164,.18);
+  --purple:#EA92A4;--purple-dark:#712C3E;--pale:rgba(234,146,164,.12);
+  background:#16090D;
+}
+html,body,#root{min-height:100%;background:#16090D;color:#F8EDEF}
+body{
+ background:
+ radial-gradient(ellipse at 78% 12%,rgba(113,44,62,.24),transparent 38%),
+ radial-gradient(ellipse at 15% 85%,rgba(211,149,197,.10),transparent 34%),
+ linear-gradient(135deg,#16090D 0%,#210B0E 52%,#16090D 100%);
+ color:#F8EDEF;
+}
+.app-shell{background:transparent;min-height:100vh}
+.sidebar{
+ background:rgba(25,10,15,.88)!important;
+ border-right:1px solid rgba(234,146,164,.18)!important;
+ box-shadow:12px 0 42px rgba(0,0,0,.22);
+ backdrop-filter:blur(22px);
+ transition:width .22s ease,background .22s ease;
+}
+.sidebar-drag-handle{cursor:grab;touch-action:none;user-select:none}
+.sidebar-drag-handle:active{cursor:grabbing}
+.sidebar-collapsed{width:78px!important;padding-left:12px!important;padding-right:12px!important}
+.sidebar-collapsed .brand{justify-content:center;padding-left:0;padding-right:0}
+.sidebar-collapsed .brand>div:nth-child(2),
+.sidebar-collapsed .new-project,
+.sidebar-collapsed .nav-label,
+.sidebar-collapsed .nav-item:not(.active) ,
+.sidebar-collapsed .nav-item.active{font-size:0;justify-content:center;padding-left:0;padding-right:0}
+.sidebar-collapsed .nav-item svg{flex:none}
+.sidebar-collapsed .nav-item{font-size:0;justify-content:center;padding:0}
+.sidebar-collapsed .nav-item svg{width:19px;height:19px}
+.sidebar-collapsed .sidebar-bottom .help-card,
+.sidebar-collapsed .profile-copy,
+.sidebar-collapsed .profile-row>svg{display:none}
+.sidebar-collapsed .profile-row{justify-content:center}
+.main-area{background:transparent;transition:margin-left .22s ease}
+.app-shell:has(.sidebar-collapsed) .main-area{margin-left:78px}
+.topbar{
+ background:rgba(25,10,15,.62)!important;
+ border-bottom:1px solid rgba(234,146,164,.14)!important;
+ backdrop-filter:blur(20px);
+}
+.breadcrumb,.topbar-right,.connection{color:#C9AEB4}
+.breadcrumb strong,.panel-heading h2,.assistant-aside h3,.mini-card strong,
+.profile-copy strong,.help-card strong,.selection-status strong{color:#FFF1F3}
+.welcome-row h1{color:#FFF1F3}
+.welcome-row h1 span{color:#EA92A4}
+.welcome-copy,.panel-heading p,.assistant-aside>p,.mini-card p,
+.help-card p,.selection-status small{color:#B99BA2}
+.brand strong,.profile-copy strong{color:#FFF1F3}
+.brand strong span{color:#EA92A4}
+.nav-item{color:#C4A9AF}
+.nav-item svg{color:#D395A4}
+.nav-item.active,.nav-item.selected{background:rgba(234,146,164,.13);color:#FFD5DD}
+.nav-item.active svg,.nav-item.selected svg{color:#EA92A4}
+.new-project,.send-button{background:linear-gradient(135deg,#EA92A4,#712C3E);color:#210B0E}
+.brand-mark,.assistant-badge,.message-avatar,.help-icon,.service-icon{
+ background:linear-gradient(145deg,rgba(234,146,164,.24),rgba(113,44,62,.38));
+ color:#FFC2CE;border:1px solid rgba(234,146,164,.22);
+}
+.assistant-panel,.mini-card,.chat-window,.composer,.service-option,.help-card,
+.art-chip,.security-card{
+ background:rgba(255,238,242,.055)!important;
+ border:1px solid rgba(234,146,164,.15)!important;
+ box-shadow:0 14px 38px rgba(0,0,0,.18);
+ backdrop-filter:blur(18px);
+}
+.assistant-panel{background:rgba(32,12,19,.68)!important;border-color:rgba(234,146,164,.2)!important}
+.assistant-aside{background:rgba(255,238,242,.035)!important;border-left:1px solid rgba(234,146,164,.14)!important}
+.panel-heading,.profile-row,.selection-status{border-color:rgba(234,146,164,.14)!important}
+.message-bubble{background:rgba(255,238,242,.085)!important;color:#F5E4E8!important}
+.message-row.user .message-bubble{background:linear-gradient(135deg,#8B3D52,#712C3E)!important;color:#fff!important}
+.composer textarea{color:#FFF1F3}
+.composer textarea::placeholder{color:#A98B93}
+.suggestion-row>span,.composer-hint,.privacy-note,.page-footer{color:#A98B93}
+.suggestion-row button{background:rgba(255,255,255,.045);color:#E8CAD1;border-color:rgba(234,146,164,.2)}
+.service-option{background:rgba(255,255,255,.025)!important;color:#E8CAD1}
+.service-option:hover,.service-active{background:rgba(234,146,164,.12)!important;border-color:rgba(234,146,164,.35)!important}
+.mini-icon.violet,.mini-icon.blue{background:rgba(234,146,164,.12);color:#F5A9B8}
+.coming-soon,.beta-pill{background:rgba(234,146,164,.12);color:#F5A9B8}
+.art-core{background:linear-gradient(145deg,#EA92A4,#712C3E);color:#210B0E}
+.art-orbit{border-color:rgba(234,146,164,.25)}
+.art-chip{color:#F4DDE2}
+.office-float-layer{pointer-events:none;opacity:.82}
+.office-float{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+.mobile-menu-button,.desktop-sidebar-toggle{color:#EFC4CD}
+@media(max-width:800px){
+ .sidebar-collapsed{width:265px!important}
+ .app-shell:has(.sidebar-collapsed) .main-area{margin-left:0}
+ .sidebar{transform:translateX(-100%)}
+ .sidebar.sidebar-open{transform:translateX(0)!important}
+}
