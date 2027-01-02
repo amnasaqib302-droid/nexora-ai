@@ -33,7 +33,7 @@ render.yaml
 1. Install Python 3.11 or newer.
 2. Create a virtual environment and install dependencies:
    `pip install -r backend/requirements.txt`
-3. Copy `backend/.env.example` to `backend/.env` and set `OPENAI_API_KEY`.
+3. Copy `backend/.env.example` to `backend/.env` and set `GEMINI_API_KEY`.
 4. From the repository root run:
    `uvicorn backend.app.main:app --reload`
 5. Open API documentation at `http://127.0.0.1:8000/docs`.
@@ -42,7 +42,7 @@ The health endpoint is `http://127.0.0.1:8000/api/health`.
 
 ## Backend deployment
 
-A Render Blueprint is included in `render.yaml`. In Render, create a new Blueprint from this repository and provide the `OPENAI_API_KEY` secret when prompted. The blueprint builds the backend container from `backend/Dockerfile` and checks `/api/health`.
+A Render Blueprint is included in `render.yaml`. In Render, create a new Blueprint from this repository and provide the `GEMINI_API_KEY` secret when prompted. The blueprint builds the backend container from `backend/Dockerfile` and checks `/api/health`.
 
 The API allows the published GitHub Pages origin and local Vite origins by default. Update `CORS_ORIGINS` if the frontend is hosted elsewhere. Never commit a real API key.
 
@@ -62,7 +62,7 @@ The Vite development server proxies `/api` requests to FastAPI at `http://127.0.
 
 ## Current implementation status
 
-The API provides health checks, the eight-service catalogue, service intake initialization, and multilingual AI-assisted discovery through the OpenAI Responses API. The Pages deployment is a static preview; it does not automatically connect to a separately hosted API yet.
+The API provides health checks, the eight-service catalogue, service intake initialization, and multilingual AI-assisted discovery through the Google Gemini API. The Pages deployment is a static preview; it does not automatically connect to a separately hosted API yet.
 
 Conversation persistence, authentication, admin dashboard, approved rate cards, deterministic estimates, proposal approval, project tracking, automated tests, and production monitoring are not yet implemented. This is a deployable API foundation, not a complete production project-management system.
 
