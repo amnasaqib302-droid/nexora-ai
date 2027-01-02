@@ -10,7 +10,8 @@ from pathlib import Path
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from openai import OpenAI
+from google import genai
+from google.genai import types
 from pydantic import BaseModel, Field
 
 load_dotenv(Path(__file__).resolve().parents[1] / ".env")
@@ -18,7 +19,7 @@ load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 from .ai_prompts import BASE_ASSISTANT_POLICY
 from .services import SERVICE_CATALOG
 
-APP_VERSION = "0.4.1"
+APP_VERSION = "0.5.0"
 logger = logging.getLogger("nexora.ai")
 DEFAULT_ALLOWED_ORIGINS = [
     "http://localhost:5173",
@@ -57,6 +58,7 @@ class ChatMessage(BaseModel):
 class ChatRequest(BaseModel):
     messages: list[ChatMessage] = Field(min_length=1, max_length=20)
     service_id: str | None = Field(default=None, max_length=80)
+    response_language: str | None = Field(default="auto", max_length=40)
 
 
 @app.get("/api/health")
@@ -65,7 +67,8 @@ def health() -> dict[str, str | bool]:
         "status": "ok",
         "service": "NEXORA AI API",
         "version": APP_VERSION,
-        "ai_configured": bool(os.getenv("OPENAI_API_KEY")),
+        "ai_configured": bool(os.getenv("GEMINI_API_KEY")),
+        "ai_provider": "gemini",
     }
 
 
@@ -96,11 +99,11 @@ def start_intake(request: IntakeStartRequest) -> dict:
 
 @app.post("/api/chat")
 def chat(request: ChatRequest) -> dict[str, str]:
-    api_key = os.getenv("OPENAI_API_KEY")
+    api_key = os.getenv("GEMINI_API_KEY")
     if not api_key:
         raise HTTPException(
             status_code=503,
-            detail="AI is not configured. Set OPENAI_API_KEY in the backend environment.",
+            detail="AI is not configured. Set GEMINI_API_KEY in the backend environment.",
         )
 
     selected_service = next(
@@ -116,9 +119,11 @@ def chat(request: ChatRequest) -> dict[str, str]:
 
     instructions = BASE_ASSISTANT_POLICY + f"""
 You are Nexora, the professional project discovery assistant for NEXORA AI.
-The product interface is English, but detect the language the client writes in,
-reply naturally in that language, and switch whenever the client switches.
-Do not infer language from location or name.
+The product interface is English. Reply in the language selected by the client
+when response_language is not empty or auto; otherwise detect the language the
+client writes in. Switch whenever the client switches. Do not infer language
+from location or name.
+Requested response language: {request.response_language or "auto"}.
 
 Collect requirements gradually, asking one clear, useful question at a time.
 Be concise, warm, professional, and avoid repeating answered questions.
@@ -139,17 +144,23 @@ for passwords, payment card details, or unnecessary sensitive personal data.
 """
 
     try:
-        client = OpenAI(api_key=api_key, timeout=30.0, max_retries=1)
-        response = client.responses.create(
-            model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
-            instructions=instructions,
-            input=[
-                {"role": message.role, "content": message.content}
-                for message in request.messages
-            ],
-            max_output_tokens=700,
+        client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=30000))
+        contents = [
+            {
+                "role": "model" if message.role == "assistant" else "user",
+                "parts": [{"text": message.content}],
+            }
+            for message in request.messages
+        ]
+        response = client.models.generate_content(
+            model=os.getenv("GEMINI_MODEL", "gemini-3.8-flash"),
+            contents=contents,
+            config=types.GenerateContentConfig(
+                system_instruction=instructions,
+                max_output_tokens=700,
+            ),
         )
-        answer = response.output_text.strip()
+        answer = (response.text or "").strip()
         if not answer:
             raise RuntimeError("The AI provider returned an empty response.")
         return {"reply": answer}
