@@ -134,9 +134,9 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <aside className={`sidebar ${mobileMenu ? "sidebar-open" : ""}`}>
-        <div className="brand">
-          <div className="brand-mark"><Sparkles size={19} /></div>
+      <aside className={`sidebar ${mobileMenu ? "sidebar-open" : ""} ${sidebarCollapsed ? "sidebar-collapsed" : ""}`} style={mobileMenu ? undefined : { transform: `translate(${sidebarOffset.x}px, ${sidebarOffset.y}px)` }}>
+        <div className="brand sidebar-drag-handle" onPointerDown={(event) => { event.currentTarget.setPointerCapture(event.pointerId); setDragStart({ x: event.clientX, y: event.clientY, ox: sidebarOffset.x, oy: sidebarOffset.y }); }} onPointerMove={(event) => { if (!dragStart) return; setSidebarOffset({ x: Math.max(-20, Math.min(280, dragStart.ox + event.clientX - dragStart.x)), y: Math.max(-80, Math.min(80, dragStart.oy + event.clientY - dragStart.y)) }); }} onPointerUp={() => setDragStart(null)} onPointerCancel={() => setDragStart(null)}>
+          <div className="brand-mark"><Bot size={21} strokeWidth={2.1} /></div>
           <div><strong>NEXORA<span> AI</span></strong><small>PROJECT WORKSPACE</small></div>
           <button className="icon-button mobile-close" onClick={() => setMobileMenu(false)} aria-label="Close menu"><X size={18} /></button>
         </div>
