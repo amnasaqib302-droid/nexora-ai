@@ -37,13 +37,28 @@ const rawApiBase = import.meta.env.VITE_API_BASE_URL ?? "";
 const API_BASE_URL = rawApiBase.endsWith("/") ? rawApiBase.slice(0, -1) : rawApiBase;
 const isStaticPreview = import.meta.env.VITE_STATIC_PREVIEW === "true" && !API_BASE_URL;
 
+const languageOptions = [
+  ["auto", "Auto-detect"], ["en", "English"], ["ur", "اردو"], ["roman-ur", "Roman Urdu"],
+  ["ar", "العربية"], ["es", "Español"], ["fr", "Français"], ["de", "Deutsch"],
+  ["hi", "हिन्दी"], ["zh", "中文"], ["pt", "Português"], ["ru", "Русский"],
+  ["tr", "Türkçe"], ["it", "Italiano"], ["ja", "日本語"], ["ko", "한국어"],
+  ["bn", "বাংলা"], ["pa", "ਪੰਜਾਬੀ"], ["fa", "فارسی"], ["id", "Bahasa Indonesia"],
+  ["ms", "Bahasa Melayu"], ["nl", "Nederlands"], ["pl", "Polski"], ["uk", "Українська"],
+  ["th", "ไทย"], ["vi", "Tiếng Việt"], ["sw", "Kiswahili"], ["ta", "தமிழ்"],
+  ["te", "తెలుగు"], ["mr", "मराठी"], ["gu", "ગુજરાતી"], ["ps", "پښتو"],
+  ["he", "עברית"], ["el", "Ελληνικά"], ["sv", "Svenska"], ["no", "Norsk"],
+  ["da", "Dansk"], ["fi", "Suomi"], ["ro", "Română"], ["hu", "Magyar"],
+  ["cs", "Čeština"], ["sr", "Српски"], ["hr", "Hrvatski"], ["fil", "Filipino"],
+  ["am", "አማርኛ"], ["yo", "Yorùbá"], ["ha", "Hausa"], ["zu", "isiZulu"]
+] as const;
+
 export default function App() {
   const [services, setServices] = useState<Service[]>(fallbackServices);
   const [selected, setSelected] = useState<Service | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([
     { id: 1, role: "assistant", text: "Hi there! I'm Nexora, your AI project assistant. What are you looking to create today?" },
   ]);
-  const [draft, setDraft] = useState("");
+  const [draft, setDraft] = useState("");\n  const [responseLanguage, setResponseLanguage] = useState("auto");
   const [apiStatus, setApiStatus] = useState<"checking" | "online" | "offline">("checking");
   const [mobileMenu, setMobileMenu] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
